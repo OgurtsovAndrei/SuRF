@@ -161,9 +161,11 @@ void Bitvector::concatenateBitvectors(const std::vector<std::vector<word_t> >& b
 	    if (bit_shift + bits_remain < kWordSize) {
 		bit_shift += bits_remain;
 	    } else {
-		word_id++;
-		bits_[word_id] |= (last_word << (kWordSize - bit_shift));
+		word_t overflow = last_word << (kWordSize - bit_shift);
 		bit_shift = bit_shift + bits_remain - kWordSize;
+		word_id++;
+		if (bit_shift > 0)
+		    bits_[word_id] |= overflow;
 	    }
 	}
     }
